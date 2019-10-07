@@ -3,7 +3,7 @@
 Direct memory access (DMA) is a feature of computer systems that allows hardware subsystems to access main system memory (random-access memory), independent of the Processing Unit (PU). A PU inside a SoC can transfer data to and from its local memory without occupying its processor time, allowing computation and data transfer to proceed in parallel.
 
 
-## INPUTS/OUTPUTS AMBA3 AHB-Lite Bus
+## Instruction INPUTS/OUTPUTS AMBA3 AHB-Lite Bus
 
 | Port         |  Size  | Direction | Description                                           |
 | -------------| ------ | --------- | ----------------------------------------------------- |
@@ -22,22 +22,9 @@ Direct memory access (DMA) is a feature of computer systems that allows hardware
 | `IHMASTLOCK` |    1   |   Output  | Transfer master lock                                  |
 | `IHREADY`    |    1   |   Input   | Slave Ready Indicator                                 |
 | `IHRESP`     |    1   |   Input   | Instruction Transfer Response                         |
-|              |        |           |                                                       |
-| `DHSEL`      |    1   |   Output  | Provided for AHB-Lite compatibility – tied high ('1') |
-| `DHADDR`     | `PLEN` |   Output  | Data address                                          |
-| `DHRDATA`    | `XLEN` |   Input   | Data read data                                        |
-| `DHWDATA`    | `XLEN` |   Output  | Data write data                                       |
-| `DHWRITE`    |    1   |   Output  | Data write                                            |
-| `DHSIZE`     |    3   |   Output  | Transfer size                                         |
-| `DHBURST`    |    3   |   Output  | Transfer burst size                                   |
-| `DHPROT`     |    4   |   Output  | Transfer protection level                             |
-| `DHTRANS`    |    2   |   Output  | Transfer type                                         |
-| `DHMASTLOCK` |    1   |   Output  | Transfer master lock                                  |
-| `DHREADY`    |    1   |   Input   | Slave Ready Indicator                                 |
-| `DHRESP`     |    1   |   Input   | Data Transfer Response                                |
 
 
-## INPUTS/OUTPUTS Wishbone Bus
+## Instruction INPUTS/OUTPUTS Wishbone Bus
 
 | Port    |  Size  | Direction | Description                     |
 | --------| ------ | --------- | ------------------------------- |
@@ -54,6 +41,35 @@ Direct memory access (DMA) is a feature of computer systems that allows hardware
 | `iack`  |    1   |   Output  | Bys cycle acknowledge output    |
 | `ierr`  |    1   |   Output  | Bus cycle error output          |
 | `iint`  |    1   |   Output  | Interrupt signal output         |
+
+
+## Data INPUTS/OUTPUTS AMBA3 AHB-Lite Bus
+
+| Port         |  Size  | Direction | Description                                           |
+| -------------| ------ | --------- | ----------------------------------------------------- |
+| `HRESETn`    |    1   |   Input   | Asynchronous active low reset                         |
+| `HCLK`       |    1   |   Input   | System clock input                                    |
+|              |        |           |                                                       |
+| `DHSEL`      |    1   |   Output  | Provided for AHB-Lite compatibility – tied high ('1') |
+| `DHADDR`     | `PLEN` |   Output  | Data address                                          |
+| `DHRDATA`    | `XLEN` |   Input   | Data read data                                        |
+| `DHWDATA`    | `XLEN` |   Output  | Data write data                                       |
+| `DHWRITE`    |    1   |   Output  | Data write                                            |
+| `DHSIZE`     |    3   |   Output  | Transfer size                                         |
+| `DHBURST`    |    3   |   Output  | Transfer burst size                                   |
+| `DHPROT`     |    4   |   Output  | Transfer protection level                             |
+| `DHTRANS`    |    2   |   Output  | Transfer type                                         |
+| `DHMASTLOCK` |    1   |   Output  | Transfer master lock                                  |
+| `DHREADY`    |    1   |   Input   | Slave Ready Indicator                                 |
+| `DHRESP`     |    1   |   Input   | Data Transfer Response                                |
+
+
+## Data INPUTS/OUTPUTS Wishbone Bus
+
+| Port    |  Size  | Direction | Description                     |
+| --------| ------ | --------- | ------------------------------- |
+| `rst`   |    1   |   Input   | Synchronous, active high        |
+| `clk`   |    1   |   Input   | Master clock                    |
 |         |        |           |                                 |
 | `dadr`  | `PLEN` |   Input   | Lower address bits              |
 | `ddati` | `XLEN` |   Input   | Data towards the core           |
