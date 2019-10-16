@@ -38,7 +38,7 @@ Direct memory access (DMA) is a feature of computer systems that allows hardware
 | `iwe`   |    1   |   Input   | Write enable input              |
 | `istb`  |    1   |   Input   | Strobe signal/Core select input |
 | `icyc`  |    1   |   Input   | Valid bus cycle input           |
-| `iack`  |    1   |   Output  | Bys cycle acknowledge output    |
+| `iack`  |    1   |   Output  | Bus cycle acknowledge output    |
 | `ierr`  |    1   |   Output  | Bus cycle error output          |
 | `iint`  |    1   |   Output  | Interrupt signal output         |
 
@@ -78,6 +78,6 @@ Direct memory access (DMA) is a feature of computer systems that allows hardware
 | `dwe`   |    1   |   Input   | Write enable input              |
 | `dstb`  |    1   |   Input   | Strobe signal/Core select input |
 | `dcyc`  |    1   |   Input   | Valid bus cycle input           |
-| `dack`  |    1   |   Output  | Bys cycle acknowledge output    |
+| `dack`  |    1   |   Output  | Bus cycle acknowledge output    |
 | `derr`  |    1   |   Output  | Bus cycle error output          |
 | `dint`  |    1   |   Output  | Interrupt signal output         |
